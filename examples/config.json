@@ -1,0 +1,32 @@
+{
+  "poll_interval_seconds": 30,
+  "rules": [
+    {
+      "name": "high_temperature",
+      "field": "temperature",
+      "operator": ">",
+      "threshold": 80,
+      "severity": "critical"
+    },
+    {
+      "name": "low_battery",
+      "field": "battery_level",
+      "operator": "<",
+      "threshold": 10,
+      "severity": "warning"
+    },
+    {
+      "name": "offline_device",
+      "field": "status",
+      "operator": "==",
+      "threshold": "offline",
+      "severity": "error"
+    }
+  ],
+  "handlers": [
+    {
+      "class": "handlers.log_handler.LogHandler",
+      "params": {}
+    }
+  ]
+}
